@@ -70,7 +70,7 @@ git checkout -b feature/42-extract-billing-module
 ```
 
 ### Step 3: Smart Commits
-We use conventional commit prefixes to maintain a clean history. You must include the GitHub Issue number using the `Closes #` syntax to automate the project board.
+We use conventional commit prefixes to maintain a clean history. You must include the GitHub Issue number using the closing syntax to automate the project board.
 
 - `feat:` A new feature.
 - `fix:` A bug fix.
@@ -88,3 +88,21 @@ git commit -m "feat: implement internal billing facade (Closes #42)"
 - Ensure the PR description links to the original issue.
 - At least 1 approval is required before merging.
 - Delete the feature branch after a successful merge.
+
+## 4. Project Board Automation
+
+Our GitHub Project board runs on an automated, event-driven system. Cards move automatically based on your Git workflow—you should rarely need to drag and drop cards manually.
+
+### The Magic Keywords
+To link your code to a board ticket, use one of the following keywords followed by the issue number:
+- **For Features/Tasks:** `Closes #12` or `Resolves #12`
+- **For Bugs:** `Fixes #12`
+
+**Where to use them:**
+1. **Commit Messages:** `git commit -m "fix: resolve login bug (Fixes #12)"`
+2. **Pull Request Descriptions:** Include `Closes #12` in the body of your PR.
+
+### The Automated Lifecycle
+1. **Todo:** Creating a new Issue automatically places it in the "Todo" column.
+2. **In Progress:** Pushing your branch and opening a **Draft Pull Request** with the linking keyword automatically moves the card to "In Progress".
+3. **Done:** When the PR is approved and **Merged** into `develop`, GitHub automatically closes the issue and moves the card to "Done".
